@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test: Rezeptname (US05)</title>
+  <link rel="stylesheet" href="css/recipe-info.css">
+  <style>body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }</style>
+</head>
+<body>
+  <h1>Test: Rezeptname (US05)</h1>
+  <p>Testseite für US05. Das Feld kommt später in Teodoras Formular (US04).</p>
+
+  <form id="recipe-form" novalidate>
+    <div class="form-field">
+      <label for="recipe-name">Rezeptname *</label>
+      <input id="recipe-name" name="name" type="text" maxlength="100" placeholder="z. B. Spaghetti Carbonara">
+      <span class="form-error" id="recipe-name-error"></span>
+    </div>
+    <button type="submit">Speichern</button>
+  </form>
+
+  <h2>Gespeichert (localStorage)</h2>
+  <ul id="saved"></ul>
+
+  <script type="module">
+    import { initRecipeName } from './js/recipe-info.js';
+
+    const form = document.querySelector('#recipe-form');
+    const recipeName = initRecipeName(form);
+    const list = document.querySelector('#saved');
+
+    function show() {
+      const recipes = JSON.parse(localStorage.getItem('recipes') || '[]');
+      list.innerHTML = '';
+      recipes.forEach((r) => {
+        const li = document.createElement('li');
+        li.textContent = r.name;
+        list.append(li);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!recipeName.validate()) return;
+      const recipes = JSON.parse(localStorage.getItem('recipes') || '[]');
+      recipes.push({ id: Date.now(), name: recipeName.getValue() });
+      localStorage.setItem('recipes', JSON.stringify(recipes));
+      form.reset();
+      recipeName.reset();
+      show();
+    });
+
+    show();
+  </script>
+</body>
+</html>
