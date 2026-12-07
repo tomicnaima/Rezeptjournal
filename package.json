@@ -1,0 +1,24 @@
+{
+  "name": "rezeptjournal",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tomicnaima/Rezeptjournal.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tomicnaima/Rezeptjournal/issues"
+  },
+  "homepage": "https://github.com/tomicnaima/Rezeptjournal#readme",
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}
