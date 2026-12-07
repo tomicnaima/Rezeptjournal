@@ -25,11 +25,11 @@ Folgende Funktionen sind für die erste Version geplant:
 
 ## Verwendete Technologien
 
-- **HTML** – Aufbau der Webseite
-- **CSS** – Design der Webseite
-- **JavaScript** – Funktionen der Webseite
-- **Git und GitHub** – Zusammenarbeit und Speicherung des Codes
-- **Node.js und npm** – Projektumgebung
+- **HTML**: Aufbau der Webseite
+- **CSS**: Design der Webseite
+- **JavaScript**: Funktionen der Webseite
+- **Git und GitHub**: Zusammenarbeit und Speicherung des Codes
+- **Node.js und npm**: Projektumgebung
 
 ## Projektstruktur
 
