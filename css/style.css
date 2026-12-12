@@ -39,7 +39,8 @@ body {
 
 .page-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
   margin-bottom: 24px;
 }
@@ -143,35 +144,53 @@ body {
   max-width: 700px;
 }
 
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
 .form-field {
   display: grid;
   gap: 8px;
   margin-bottom: 24px;
 }
 
-.form-field input {
+.form-field input,
+.ingredient-row input {
+  min-width: 0;
   padding: 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
   font: inherit;
 }
 
-.form-buttons,
+.ingredient-editor,
+.preparation-editor {
+  margin: 24px 0;
+}
+
+.ingredient-editor h2,
+.preparation-editor h2 {
+  font-size: 1.25rem;
+}
+
+.ingredient-list {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.ingredient-row,
 .preparation-row {
   display: flex;
   gap: 8px;
 }
 
-.form-buttons {
-  margin-top: 24px;
-}
-
-.preparation-editor {
-  margin: 24px 0;
-}
-
-.preparation-editor h2 {
-  font-size: 1.25rem;
+.ingredient-row input {
+  flex: 1;
 }
 
 .preparation-list {
@@ -195,10 +214,12 @@ body {
 }
 
 @media (max-width: 600px) {
+  .ingredient-row,
   .preparation-row {
     flex-wrap: wrap;
   }
 
+  .ingredient-row input,
   .preparation-row textarea {
     flex-basis: 100%;
   }
