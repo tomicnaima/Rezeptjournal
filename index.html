@@ -12,15 +12,31 @@
   </header>
 
   <main class="container">
-    <div class="page-head">
-      <h1>Meine Rezepte</h1>
+    <div id="overview">
+      <div class="page-head">
+        <h1>Meine Rezepte</h1>
+        <button type="button" id="add-recipe-button" class="button">Neues Rezept</button>
+      </div>
+
+      <section id="recipe-list" class="recipe-list"></section>
+
+      <p id="empty-message" class="empty-message" hidden>
+        Noch keine Rezepte vorhanden.
+      </p>
     </div>
 
-    <section id="recipe-list" class="recipe-list"></section>
+    <div id="form-section" hidden>
+      <div class="page-head">
+        <h1>Neues Rezept</h1>
+      </div>
 
-    <p id="empty-message" class="empty-message" hidden>
-      Noch keine Rezepte vorhanden.
-    </p>
+      <form id="recipe-form" class="recipe-form">
+        <div class="form-buttons">
+          <button type="submit" class="button">Speichern</button>
+          <button type="button" id="cancel-button" class="button button-secondary">Abbrechen</button>
+        </div>
+      </form>
+    </div>
   </main>
 
   <script type="module" src="js/main.js"></script>
