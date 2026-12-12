@@ -141,7 +141,7 @@ body {
 }
 
 .recipe-form {
-  max-width: 600px;
+  max-width: 700px;
 }
 
 .form-buttons {
@@ -165,11 +165,13 @@ body {
   font: inherit;
 }
 
-.ingredient-editor {
+.ingredient-editor,
+.preparation-editor {
   margin: 24px 0;
 }
 
-.ingredient-editor h2 {
+.ingredient-editor h2,
+.preparation-editor h2 {
   font-size: 1.25rem;
 }
 
@@ -181,7 +183,8 @@ body {
   list-style: none;
 }
 
-.ingredient-row {
+.ingredient-row,
+.preparation-row {
   display: flex;
   gap: 8px;
 }
@@ -190,12 +193,34 @@ body {
   flex: 1;
 }
 
-@media (max-width: 540px) {
-  .ingredient-row {
+.preparation-list {
+  display: grid;
+  gap: 12px;
+  padding-left: 32px;
+}
+
+.preparation-row {
+  align-items: flex-start;
+}
+
+.preparation-row textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 64px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+@media (max-width: 600px) {
+  .ingredient-row,
+  .preparation-row {
     flex-wrap: wrap;
   }
 
-  .ingredient-row input {
+  .ingredient-row input,
+  .preparation-row textarea {
     flex-basis: 100%;
   }
 }
