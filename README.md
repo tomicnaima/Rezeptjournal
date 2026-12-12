@@ -19,9 +19,14 @@ Folgende Funktionen sind für die erste Version geplant:
 - Kochzeit und Schwierigkeitsgrad angeben
 - Portionen festlegen
 - Eine Beschreibung schreiben
-- Zutaten und Zubereitungsschritte hinzufügen
+- Mehrere Zutaten mit Menge hinzufügen und zusammen mit dem Rezept speichern
+- Zubereitungsschritte hinzufügen
 - Rezepte einer Kategorie zuordnen
 - Rezeptdetails ansehen
+
+## Entwurfsmuster
+
+Der Zutaten-Editor wird über eine Factory erstellt. Das `recipeRepository` kapselt das Speichern und Laden der Rezepte aus dem Browser-Speicher (Repository Pattern).
 
 ## Verwendete Technologien
 
