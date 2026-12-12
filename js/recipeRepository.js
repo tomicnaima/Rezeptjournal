@@ -8,3 +8,9 @@ export function getAllRecipes() {
     return [];
   }
 }
+
+export function saveRecipe(recipe) {
+  const recipes = getAllRecipes();
+  recipes.push(recipe);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+}
