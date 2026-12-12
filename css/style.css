@@ -149,3 +149,36 @@ body {
   gap: 12px;
   margin-top: 24px;
 }
+
+.ingredient-editor {
+  margin: 24px 0;
+}
+
+.ingredient-list {
+  padding: 0;
+  list-style: none;
+}
+
+.ingredient-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ingredient-row input {
+  min-width: 0;
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+  .ingredient-row {
+    flex-wrap: wrap;
+  }
+
+  .ingredient-row input {
+    flex-basis: 100%;
+  }
+}
