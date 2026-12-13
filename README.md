@@ -19,17 +19,22 @@ Folgende Funktionen sind für die erste Version geplant:
 - Kochzeit und Schwierigkeitsgrad angeben
 - Portionen festlegen
 - Eine Beschreibung schreiben
-- Zutaten und Zubereitungsschritte hinzufügen
+- Mehrere Zutaten mit Menge hinzufügen und zusammen mit dem Rezept speichern
+- Zubereitungsschritte hinzufügen und in Reihenfolge speichern
 - Rezepte einer Kategorie zuordnen
 - Rezeptdetails ansehen
 
+## Entwurfsmuster
+
+Der Zutaten- und der Zubereitungs-Editor werden über Factories erstellt. Das `recipeRepository` kapselt das Speichern und Laden der Rezepte aus dem Browser-Speicher (Repository Pattern).
+
 ## Verwendete Technologien
 
-- **HTML** – Aufbau der Webseite
-- **CSS** – Design der Webseite
-- **JavaScript** – Funktionen der Webseite
-- **Git und GitHub** – Zusammenarbeit und Speicherung des Codes
-- **Node.js und npm** – Projektumgebung
+- **HTML**: Aufbau der Webseite
+- **CSS**: Design der Webseite
+- **JavaScript**: Funktionen der Webseite
+- **Git und GitHub**: Zusammenarbeit und Speicherung des Codes
+- **Node.js und npm**: Projektumgebung
 
 ## Projektstruktur
 

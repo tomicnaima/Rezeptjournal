@@ -25,18 +25,23 @@
       </p>
     </div>
 
-    <div id="form-section" hidden>
+    <section id="form-section" hidden>
       <div class="page-head">
         <h1>Neues Rezept</h1>
       </div>
 
       <form id="recipe-form" class="recipe-form">
+        <label class="form-field" for="recipe-name">
+          Rezeptname
+          <input type="text" id="recipe-name" name="name" required>
+        </label>
+
         <div class="form-buttons">
           <button type="submit" class="button">Speichern</button>
           <button type="button" id="cancel-button" class="button button-secondary">Abbrechen</button>
         </div>
       </form>
-    </div>
+    </section>
   </main>
 
   <script type="module" src="js/main.js"></script>
