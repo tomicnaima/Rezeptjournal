@@ -9,9 +9,24 @@ export function setupRecipeForm(onSaved) {
   const preparationEditor = createPreparationEditor();
   const ingredientEditor = createIngredientEditor();
   const formButtons = form.querySelector(".form-buttons");
+  const portionsInput = document.getElementById("portions");
 
   form.insertBefore(ingredientEditor.element, formButtons);
   form.insertBefore(preparationEditor.element, formButtons);
+
+  portionsInput.addEventListener("input", () => {
+    portionsInput.setCustomValidity("");
+
+    if (
+      portionsInput.value !== "" &&
+      (!Number.isInteger(Number(portionsInput.value)) ||
+        Number(portionsInput.value) <= 0)
+    ) {
+      portionsInput.setCustomValidity(
+        "Bitte gib eine positive ganze Zahl ein."
+      );
+    }
+  });
 
   function showForm(visible) {
     overview.hidden = visible;
@@ -32,7 +47,12 @@ export function setupRecipeForm(onSaved) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
+    if (!form.reportValidity()) {
+      return;
+    }
+
     const recipe = Object.fromEntries(new FormData(form));
+    recipe.portions = Number(recipe.portions);
     recipe.id = Date.now();
     recipe.preparationSteps = preparationEditor.getSteps();
     recipe.ingredients = ingredientEditor.getIngredients();
