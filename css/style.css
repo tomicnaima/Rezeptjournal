@@ -102,6 +102,8 @@ body {
   justify-content: space-between;
   font-size: 0.9rem;
   color: var(--grey);
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .card-category {
@@ -113,12 +115,18 @@ body {
   font-size: 0.8rem;
 }
 
+.card-body p {
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
 .empty-message {
   text-align: center;
   color: var(--grey);
   padding: 60px 20px;
 }
 
+/* Buttons */
 .button {
   background: var(--green);
   color: var(--white);
@@ -140,6 +148,7 @@ body {
   border: 1px solid var(--border);
 }
 
+/* Recipe form */
 .recipe-form {
   max-width: 700px;
 }
@@ -156,15 +165,32 @@ body {
   margin-bottom: 24px;
 }
 
-.form-field input,
-.ingredient-row input {
+/* Einheitliche Eingabefelder */
+.recipe-form input,
+.recipe-form textarea,
+.recipe-form select,
+.ingredient-row input,
+.preparation-row textarea {
   min-width: 0;
+  width: 100%;
   padding: 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  font: inherit;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--dark);
+  background: var(--white);
 }
 
+/* Beschreibung */
+.recipe-form textarea,
+.preparation-row textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.5;
+}
+
+/* Ingredient and preparation editors */
 .ingredient-editor,
 .preparation-editor {
   margin: 24px 0;
@@ -205,14 +231,19 @@ body {
 
 .preparation-row textarea {
   flex: 1;
-  min-width: 0;
-  min-height: 64px;
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font: inherit;
 }
 
+/* Focus */
+.recipe-form input:focus,
+.recipe-form textarea:focus,
+.recipe-form select:focus,
+.ingredient-row input:focus,
+.preparation-row textarea:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Mobile */
 @media (max-width: 600px) {
   .ingredient-row,
   .preparation-row {

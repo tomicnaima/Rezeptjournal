@@ -28,9 +28,18 @@ function createCard(recipe) {
   const time = document.createElement("span");
   time.textContent = recipe.cookingTime ? recipe.cookingTime + " Min." : "";
 
-  info.append(category, time);
-  body.append(title, info);
+  const portions = document.createElement("span");
+  portions.textContent = recipe.portions
+    ? recipe.portions + " Portionen"
+    : "";
+
+  const description = document.createElement("p");
+  description.textContent = recipe.description || "";
+
+  info.append(category, time, portions);
+  body.append(title, info, description);
   card.append(image, body);
+
   return card;
 }
 
