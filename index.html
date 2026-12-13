@@ -30,11 +30,21 @@
         <h1>Neues Rezept</h1>
       </div>
 
-      <form id="recipe-form" class="recipe-form">
-        <label class="form-field" for="recipe-name">
-          Rezeptname
-          <input type="text" id="recipe-name" name="name" required>
-        </label>
+      <form id="recipe-form" class="recipe-form" novalidate>
+        <!-- US05: Rezeptname -->
+        <div class="form-field">
+          <label for="recipe-name">Rezeptname *</label>
+          <input type="text" id="recipe-name" name="name" maxlength="100" placeholder="z. B. Spaghetti Carbonara">
+          <span class="form-error" id="recipe-name-error"></span>
+        </div>
+
+        <!-- US06: Bild -->
+        <div class="form-field">
+          <label for="recipe-image">Bild</label>
+          <input type="file" id="recipe-image" accept="image/jpeg,image/png,image/webp">
+          <img id="recipe-image-preview" class="image-preview" alt="Vorschau des Rezeptbildes" hidden>
+          <span class="form-error" id="recipe-image-error"></span>
+        </div>
 
         <div class="form-buttons">
           <button type="submit" class="button">Speichern</button>

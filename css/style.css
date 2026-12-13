@@ -224,3 +224,20 @@ body {
     flex-basis: 100%;
   }
 }
+
+/* US05 + US06: Fehlermeldungen und Bildvorschau (Margarita) */
+.form-field .is-invalid {
+  border-color: #c62828;
+  background: #fff5f5;
+}
+
+.form-error {
+  color: #c62828;
+  font-size: 0.9rem;
+  min-height: 1.1em;
+}
+
+.image-preview {
+  max-width: 220px;
+  border-radius: 8px;
+}
