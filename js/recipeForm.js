@@ -13,9 +13,24 @@ export function setupRecipeForm(onSaved) {
   const formButtons = form.querySelector(".form-buttons");
   const nameField = createNameField();
   const imageField = createImageField();
+  const portionsInput = document.getElementById("portions");
 
   form.insertBefore(ingredientEditor.element, formButtons);
   form.insertBefore(preparationEditor.element, formButtons);
+
+  portionsInput.addEventListener("input", () => {
+    portionsInput.setCustomValidity("");
+
+    if (
+      portionsInput.value !== "" &&
+      (!Number.isInteger(Number(portionsInput.value)) ||
+        Number(portionsInput.value) <= 0)
+    ) {
+      portionsInput.setCustomValidity(
+        "Bitte gib eine positive ganze Zahl ein."
+      );
+    }
+  });
 
   function showForm(visible) {
     overview.hidden = visible;
@@ -43,7 +58,13 @@ export function setupRecipeForm(onSaved) {
     const imageOk = imageField.validate();
     if (!nameOk || !imageOk) return;
 
+    // US09 + US13: Portionen und Kategorie prüfen (Browser-Prüfung)
+    if (!form.reportValidity()) {
+      return;
+    }
+
     const recipe = Object.fromEntries(new FormData(form));
+    recipe.portions = Number(recipe.portions);
     recipe.id = Date.now();
     recipe.name = nameField.getValue();
     recipe.image = await imageField.getValue();

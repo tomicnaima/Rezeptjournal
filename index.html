@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -45,6 +46,37 @@
           <img id="recipe-image-preview" class="image-preview" alt="Vorschau des Rezeptbildes" hidden>
           <span class="form-error" id="recipe-image-error"></span>
         </div>
+
+        <label class="form-field" for="portions">
+          Portionen
+          <input
+            type="number"
+            id="portions"
+            name="portions"
+            min="1"
+            step="1"
+            required
+          >
+        </label>
+
+        <label class="form-field" for="description">
+          Rezeptbeschreibung
+          <textarea
+            id="description"
+            name="description"
+            rows="5"
+          ></textarea>
+        </label>
+
+        <label class="form-field" for="category">
+          Kategorie
+          <select id="category" name="category" required>
+            <option value="">Kategorie auswählen</option>
+            <option value="Dessert">Dessert</option>
+            <option value="Hauptgericht">Hauptgericht</option>
+            <option value="Vorspeise">Vorspeise</option>
+          </select>
+        </label>
 
         <div class="form-buttons">
           <button type="submit" class="button">Speichern</button>
