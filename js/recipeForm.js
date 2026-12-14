@@ -3,6 +3,7 @@ import { createPreparationEditor } from "./preparationEditor.js";
 import { createIngredientEditor } from "./recipeEditor.js";
 import { createNameField } from "./recipeName.js";
 import { createImageField } from "./recipeImage.js";
+import { createCookingTimeField } from "./recipeCookingTime.js";
 
 export function setupRecipeForm(onSaved) {
   const overview = document.getElementById("overview");
@@ -13,6 +14,7 @@ export function setupRecipeForm(onSaved) {
   const formButtons = form.querySelector(".form-buttons");
   const nameField = createNameField();
   const imageField = createImageField();
+  const cookingTimeField = createCookingTimeField();
   const portionsInput = document.getElementById("portions");
 
   form.insertBefore(ingredientEditor.element, formButtons);
@@ -47,16 +49,18 @@ export function setupRecipeForm(onSaved) {
     ingredientEditor.reset();
     nameField.reset();
     imageField.reset();
+    cookingTimeField.reset();
     showForm(false);
   });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    // US05 + US06: nur speichern, wenn Name und Bild gültig sind
+    // US05 + US06 + US07: nur speichern, wenn Name, Bild und Kochzeit gültig sind
     const nameOk = nameField.validate();
     const imageOk = imageField.validate();
-    if (!nameOk || !imageOk) return;
+    const cookingTimeOk = cookingTimeField.validate();
+    if (!nameOk || !imageOk || !cookingTimeOk) return;
 
     // US09 + US13: Portionen und Kategorie prüfen (Browser-Prüfung)
     if (!form.reportValidity()) {
@@ -68,6 +72,7 @@ export function setupRecipeForm(onSaved) {
     recipe.id = Date.now();
     recipe.name = nameField.getValue();
     recipe.image = await imageField.getValue();
+    recipe.cookingTime = cookingTimeField.getValue();
     recipe.preparationSteps = preparationEditor.getSteps();
     recipe.ingredients = ingredientEditor.getIngredients();
 
@@ -77,6 +82,7 @@ export function setupRecipeForm(onSaved) {
     ingredientEditor.reset();
     nameField.reset();
     imageField.reset();
+    cookingTimeField.reset();
     showForm(false);
     onSaved();
   });
